@@ -1,286 +1,495 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="AI SAFEGUARD experimental event assessment demonstrator">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<title>Security Demonstrator | AI SAFEGUARD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI SAFEGUARD | Security Demonstrator</title>
 
 <style>
-:root {
-  color-scheme: dark;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #0b1220;
-  color: #eaf2fc;
-  --panel: #142239;
-  --line: #30445e;
-  --muted: #b2c2d6;
-  --accent: #70def6;
+* {
+  box-sizing: border-box;
 }
-
-* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 26px 18px;
-  background:
-    radial-gradient(ellipse at 50% -10%, #18426377, transparent 55%),
-    #0b1220;
-  line-height: 1.55;
-}
-
-.wrap {
-  max-width: 1120px;
-  margin: auto;
-}
-
-nav, footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0 20px;
-}
-
-nav a, footer a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-nav .brand {
-  font-weight: 850;
-  color: white;
-  letter-spacing: .05em;
-}
-
-nav .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-nav [aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  background: #081322;
+  color: #eaf3ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
 }
 
 header {
-  padding: 44px 0 20px;
+  background: #10243c;
+  padding: 25px;
+  text-align: center;
+  border-bottom: 2px solid #39c9df;
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: .78rem;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+header h1 {
+  color: #4bd6e8;
+  margin: 0;
 }
 
-h1 {
-  font-size: clamp(2.3rem, 6vw, 4rem);
-  letter-spacing: -.05em;
-  line-height: 1.1;
-  margin: 10px 0;
+header p {
+  color: #b9cddd;
 }
 
-h2 {
-  font-size: 1.22rem;
-  margin: 0 0 14px;
-}
-
-h3 {
-  margin: 0 0 8px;
-}
-
-p {
-  margin: 10px 0;
-}
-
-.muted, .small {
-  color: var(--muted);
-}
-
-.small {
-  font-size: .87rem;
-}
-
-.banner {
-  padding: 15px 18px;
-  border: 1px solid #a17a32;
-  background: #553c182b;
-  border-radius: 12px;
-  margin: 14px 0 24px;
-}
-
-.banner strong {
-  color: #ffda89;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
 }
 
 .card {
-  grid-column: span 12;
-  min-width: 0;
-  background: linear-gradient(145deg, #192b46, #101c30);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 12px 30px #0002;
+  background: #12243a;
+  border: 1px solid #2b4966;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
 }
 
-.half {
-  grid-column: span 6;
-}
-
-.third {
-  grid-column: span 4;
-}
-
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.metric {
-  padding: 16px;
-  background: #0a1628;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.metric span {
-  display: block;
-  color: var(--muted);
-  font-size: .84rem;
-}
-
-.metric strong {
-  display: block;
-  font-size: clamp(1.2rem, 3vw, 1.9rem);
-  overflow-wrap: anywhere;
-}
-
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 14px;
+h2 {
+  color: #4bd6e8;
 }
 
 textarea {
   width: 100%;
-  min-height: 112px;
-  resize: vertical;
-  border: 1px solid #536b89;
-  background: #091527;
-  border-radius: 10px;
+  height: 220px;
+  padding: 15px;
+  background: #071525;
   color: white;
-  padding: 14px;
-  font: inherit;
-}
-
-label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: 9px;
+  border: 1px solid #4b718d;
+  border-radius: 8px;
+  font-size: 16px;
 }
 
 button {
-  border: 1px solid var(--accent);
-  border-radius: 9px;
-  background: var(--accent);
-  color: #06222e;
-  padding: 10px 16px;
-  font: inherit;
-  font-weight: 800;
+  background: #4bd6e8;
+  color: #071525;
+  border: none;
+  padding: 12px 20px;
+  margin: 10px 5px 10px 0;
+  border-radius: 7px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-button.secondary {
-  background: #1c304c;
-  color: #edf7ff;
-  border-color: #617d9d;
+button:hover {
+  background: #8ae9f4;
 }
 
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
-button:hover:not(:disabled) {
-  filter: brightness(1.12);
+.score {
+  font-size: 48px;
+  font-weight: bold;
 }
 
-:focus-visible {
-  outline: 3px solid #e4b65d;
-  outline-offset: 3px;
+.meter {
+  height: 16px;
+  background: #30445b;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.status {
-  color: #d5e6fa;
-  font-size: .9rem;
-  overflow-wrap: anywhere;
+#riskBar {
+  width: 0%;
+  height: 100%;
+  background: #4bdaa5;
 }
 
-.result {
-  padding: 17px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #0b1829;
-}
-
-.result.low {
-  border-color: #369f76;
-}
-
-.result.medium {
-  border-color: #d0a34b;
-}
-
-.result.high,
-.result.critical {
-  border-color: #e77878;
-}
-
-.badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-weight: 800;
-  font-size: .8rem;
-}
-
-.badge.low {
-  background: #174c3d;
-  color: #a7ffda;
-}
-
-.badge.medium {
-  background: #604315;
-  color: #ffe09a;
-}
-
-.badge.high,
-.badge.critical {
-  background: #602727;
-  color: #ffd0d0;
-}
-
-.bars {
+.dashboard {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
 }
 
-.bar-row {
-  display: grid;
-  grid-template-
+.stat {
+  background: #0b1b2e;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  color: #4bd6e8;
+}
+
+.warning {
+  border-left: 4px solid #ffca70;
+  padding-left: 15px;
+  color: #d4dfeb;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a8bdd2;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>AI SAFEGUARD</h1>
+  <p>Intelligent Security Awareness Demonstrator</p>
+  <p>Recognise risks. Protect information. Make safer decisions.</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Security Analysis</h2>
+
+  <p>
+    Paste a suspicious email, message or website text below.
+    Do not include passwords or sensitive personal information.
+  </p>
+
+  <label for="message">Text to analyse</label>
+
+  <textarea id="message"
+    maxlength="30000"
+    placeholder="Enter suspicious text here..."></textarea>
+
+  <br>
+
+  <button onclick="analyseText()">Analyse Security</button>
+  <button onclick="loadExample()">Load Example</button>
+  <button onclick="clearText()">Clear</button>
+</section>
+
+<section class="card" aria-live="polite">
+  <h2>Security Risk Assessment</h2>
+
+  <div class="score" id="score">--</div>
+
+  <h3 id="riskLevel">Awaiting analysis</h3>
+
+  <div class="meter">
+    <div id="riskBar"></div>
+  </div>
+
+  <p id="assessment">
+    Enter text and select Analyse Security.
+  </p>
+
+  <h3>Detected Warning Indicators</h3>
+
+  <ul id="indicators">
+    <li>No analysis completed.</li>
+  </ul>
+
+  <button onclick="downloadReport()">
+    Download Security Report
+  </button>
+</section>
+
+<section class="card">
+  <h2>Security Dashboard</h2>
+
+  <div class="dashboard">
+
+    <div class="stat">
+      Total Assessments
+      <strong id="total">0</strong>
+    </div>
+
+    <div class="stat">
+      High-Risk Assessments
+      <strong id="highRisk">0</strong>
+    </div>
+
+    <div class="stat">
+      Average Risk Score
+      <strong id="average">0</strong>
+    </div>
+
+  </div>
+</section>
+
+<section class="card">
+  <h2>Recent Security Assessments</h2>
+
+  <ul id="history">
+    <li>No assessments recorded.</li>
+  </ul>
+
+  <button onclick="resetHistory()">
+    Reset History
+  </button>
+</section>
+
+<section class="card">
+  <h2>About This Demonstrator</h2>
+
+  <p class="warning">
+    AI SAFEGUARD is an experimental security-awareness
+    demonstrator. It uses predefined warning indicators
+    to assess text.
+  </p>
+
+  <p>
+    Risk scores are illustrative and do not establish
+    whether a message is malicious or safe.
+  </p>
+
+  <p>
+    This version does not connect to live threat databases,
+    inspect attachments or provide active device protection.
+  </p>
+
+  <p>
+    All text analysis takes place locally in your browser.
+    Assessment history is kept only during the current
+    page session.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  AI SAFEGUARD | Experimental Security Demonstrator
+  <br>
+  Cyber Awareness and Risk Identification
+</footer>
+
+<script>
+
+let assessments = [];
+let latestReport = null;
+
+const rules = [
+  {
+    name: "Urgency or pressure",
+    pattern: /\b(urgent|immediately|act now|final warning|last chance)\b/i,
+    points: 20
+  },
+  {
+    name: "Account security warning",
+    pattern: /\b(account suspended|account locked|verify your account|security alert)\b/i,
+    points: 20
+  },
+  {
+    name: "Password or authentication request",
+    pattern: /\b(password|passcode|verification code|login credentials)\b/i,
+    points: 30
+  },
+  {
+    name: "Financial request",
+    pattern: /\b(bank transfer|gift card|bitcoin|payment required|bank details)\b/i,
+    points: 25
+  },
+  {
+    name: "Suspicious link instruction",
+    pattern: /\b(click here|follow this link|open the link)\b/i,
+    points: 15
+  },
+  {
+    name: "Prize or reward claim",
+    pattern: /\b(claim your prize|lottery winner|free money)\b/i,
+    points: 20
+  }
+];
+
+function analyseText() {
+
+  const text = document.getElementById("message").value.trim();
+
+  if (!text) {
+    alert("Please enter text to analyse.");
+    return;
+  }
+
+  let score = 0;
+  let detected = [];
+
+  rules.forEach(rule => {
+    if (rule.pattern.test(text)) {
+      score += rule.points;
+      detected.push(rule.name);
+    }
+  });
+
+  score = Math.min(score, 100);
+
+  let level;
+  let colour;
+
+  if (score >= 75) {
+    level = "CRITICAL";
+    colour = "#ff7888";
+  } else if (score >= 50) {
+    level = "HIGH";
+    colour = "#ff966d";
+  } else if (score >= 25) {
+    level = "MEDIUM";
+    colour = "#ffca70";
+  } else {
+    level = "LOW";
+    colour = "#4bdaa5";
+  }
+
+  const scoreElement = document.getElementById("score");
+
+  scoreElement.textContent = score + "/100";
+  scoreElement.style.color = colour;
+
+  const levelElement = document.getElementById("riskLevel");
+
+  levelElement.textContent = level + " INDICATIVE RISK";
+  levelElement.style.color = colour;
+
+  const bar = document.getElementById("riskBar");
+
+  bar.style.width = score + "%";
+  bar.style.background = colour;
+
+  document.getElementById("assessment").textContent =
+    detected.length > 0
+      ? detected.length + " potential warning indicator(s) detected."
+      : "No configured warning indicators detected. This does not establish safety.";
+
+  const list = document.getElementById("indicators");
+
+  list.replaceChildren();
+
+  if (detected.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "No configured indicators matched.";
+    list.appendChild(item);
+  } else {
+    detected.forEach(indicator => {
+      const item = document.createElement("li");
+      item.textContent = indicator;
+      list.appendChild(item);
+    });
+  }
+
+  const result = {
+    date: new Date().toLocaleString("en-GB"),
+    score: score,
+    level: level,
+    indicators: detected
+  };
+
+  assessments.unshift(result);
+
+  if (assessments.length > 50) {
+    assessments.pop();
+  }
+
+  latestReport = result;
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+
+  const total = assessments.length;
+
+  const high = assessments.filter(
+    result => result.score >= 50
+  ).length;
+
+  const average = total > 0
+    ? Math.round(
+        assessments.reduce(
+          (sum, result) => sum + result.score, 0
+        ) / total
+      )
+    : 0;
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("highRisk").textContent = high;
+  document.getElementById("average").textContent = average;
+
+  const history = document.getElementById("history");
+
+  history.replaceChildren();
+
+  if (total === 0) {
+    const item = document.createElement("li");
+    item.textContent = "No assessments recorded.";
+    history.appendChild(item);
+    return;
+  }
+
+  assessments.slice(0, 10).forEach(result => {
+    const item = document.createElement("li");
+
+    item.textContent =
+      result.date + " | " +
+      result.level + " | " +
+      result.score + "/100";
+
+    history.appendChild(item);
+  });
+}
+
+function loadExample() {
+
+  document.getElementById("message").value =
+    "URGENT: Your account has been suspended. " +
+    "Click here to verify your account and enter your password. " +
+    "Payment required to restore access.";
+}
+
+function clearText() {
+  document.getElementById("message").value = "";
+}
+
+function resetHistory() {
+  assessments = [];
+  updateDashboard();
+}
+
+function downloadReport() {
+
+  if (!latestReport) {
+    alert("Please complete an analysis first.");
+    return;
+  }
+
+  const report = {
+    product: "AI SAFEGUARD",
+    type: "Experimental Security Assessment",
+    ...latestReport,
+    disclaimer:
+      "Illustrative heuristic assessment. Not proof of malicious activity."
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(report, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "AI-SAFEGUARD-Report.json";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+</script>
+
+</body>
+</html>
